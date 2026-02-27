@@ -1,0 +1,3603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backend Languages Roadmap - Complete Learning Guide 2024</title>
+    <style>
+        /* ============================================
+           CSS RESET AND BASE STYLES
+           ============================================ */
+        * {
+            margin: 0;
+            pt {
+    /* Core Colors */
+    --primary-color: #2563eb;        /* Clean blue */
+    --secondary-color: #1e3a8a;      /* Deep blue */
+    --accent-color: #3b82f6;         /* Accent blue */
+    --highlight-color: #ef4444;      /* Soft red */
+
+    /* Text */
+    --text-primary: #111827;         /* Almost black */
+    --text-secondary: #6b7280;       /* Neutral gray */
+    --text-dark: #000000;
+
+    /* Backgrounds */
+    --bg-light: #ffffff;             /* Pure white */
+    --bg-card: #ffffff;
+
+    /* Borders & Dividers */
+    --border-color: #e5e7eb;         /* Light gray */
+
+    /* Shadows (very subtle for white UI) */
+    --shadow-light: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-medium: 0 4px 8px rgba(0, 0, 0, 0.08);
+    --shadow-heavy: 0 10px 20px rgba(0, 0, 0, 0.12);
+
+    /* Transitions */
+    --transition-fast: 0.15s ease;
+    --transition-medium: 0.25s ease;
+    --transition-slow: 0.4s ease;
+
+    /* Radius */
+    --border-radius: 10px;
+    --border-radius-large: 16px;
+}
+
+
+       html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont,
+                 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.7;
+    color: var(--text-dark);
+    background: var(--bg-light);
+    min-height: 100vh;
+}
+
+/* ============================================
+   HEADER SECTION – UPDATED COLOR THEME
+   ============================================ */
+
+header {
+    padding: 90px 24px 80px;
+    text-align: center;
+    background: linear-gradient(
+        135deg,
+        #4f46e5 0%,   /* Indigo */
+        #6366f1 40%,  /* Soft indigo */
+        #22d3ee 100%  /* Cyan */
+    );
+}
+
+/* Title */
+header h1 {
+    font-size: clamp(2.6rem, 4vw, 3.4rem);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #0f172a; /* Deep slate */
+    margin-bottom: 28px;
+}
+
+/* Description */
+header p {
+    max-width: 900px;
+    margin: 0 auto 70px;
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: rgba(15, 23, 42, 0.55);
+}
+
+/* Stats Container */
+.header-stats {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 28px;
+}
+
+/* Stat Cards */
+.stat-item {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 36px 24px;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.16);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stat-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.22);
+}
+
+/* Numbers */
+.stat-number {
+    display: block;
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: #4f46e5;
+    margin-bottom: 10px;
+}
+
+/* Labels */
+.stat-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #6b7280;
+}
+
+      /* ============================================
+   MULTICOLOR BUTTONS – RGBA (SOLID)
+   ============================================ */
+
+.lang-btn {
+    padding: 14px 28px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+
+    /* Solid RGBA multicolor gradient */
+    background: linear-gradient(
+        135deg,
+        rgba(191, 88, 169, 1),
+        rgba(217, 70, 239, 1),
+        rgba(99, 102, 241, 1),
+        rgba(34, 211, 238, 1)
+    );
+    background-size: 300% 300%;
+
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+
+    position: relative;
+    overflow: hidden;
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        background-position 0.6s ease;
+}
+
+/* Shine sweep (kept compatible) */
+.lang-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    left: -100%;
+    background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0),
+        rgba(255, 255, 255, 0.35),
+        rgba(255, 255, 255, 0)
+    );
+    transition: left 0.6s ease;
+}
+
+.lang-btn:hover::before {
+    left: 100%;
+}
+
+/* Hover */
+.lang-btn:hover {
+    transform: translateY(-4px);
+    background-position: 100% 50%;
+    box-shadow: 0 12px 30px rgba(191, 88, 169, 0.45);
+}
+
+/* Active */
+.lang-btn.active {
+    transform: scale(1.05);
+    box-shadow: 0 16px 38px rgba(191, 88, 169, 0.55);
+}
+
+nav {
+    background: linear-gradient(
+        180deg,
+        #60a5fa,
+        #93c5fd
+    );
+    padding: 40px 20px 48px;
+    position: relative;
+    overflow: hidden; /* IMPORTANT */
+}
+/* ============================================
+   WHITE PARTICLES – MOVING UP
+   ============================================ */
+
+.nav-particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Particle layers */
+.nav-particles::before,
+.nav-particles::after {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    top: 0;
+    left: 0;
+
+    background-image:
+        radial-gradient(circle, rgba(255, 255, 255, 0.9) 1px, transparent 1px),
+        radial-gradient(circle, rgba(255, 255, 255, 0.6) 1px, transparent 1px);
+
+    background-size: 60px 60px;
+    animation: particlesUp 35s linear infinite;
+}
+
+/* Second layer slower & softer */
+.nav-particles::after {
+    background-size: 90px 90px;
+    animation-duration: 55s;
+    opacity: 0.6;
+}
+
+@keyframes particlesUp {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(-50%);
+    }
+}
+
+.nav-container {
+    position: relative;
+    z-index: 1;
+}
+
+.language-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    gap: 22px 26px;   /* vertical | horizontal spacing */
+    margin-top: 28px;
+}
+/* ============================================
+   FRONTEND / WEB TECHNOLOGY COLORS
+   ============================================ */
+
+/* HTML */
+.lang-btn[data-lang="html"] {
+    background: #e34f26;
+    color: #ffffff;
+}
+.lang-btn[data-lang="html"]:hover,
+.lang-btn[data-lang="html"].active {
+    border-color: #f06529;
+}
+
+/* CSS */
+.lang-btn[data-lang="css"] {
+    background: #1572b6;
+    color: #ffffff;
+}
+.lang-btn[data-lang="css"]:hover,
+.lang-btn[data-lang="css"].active {
+    border-color: #33a9dc;
+}
+
+/* JavaScript */
+.lang-btn[data-lang="javascript"] {
+    background: #f7df1e;
+    color: #000000;
+}
+.lang-btn[data-lang="javascript"]:hover,
+.lang-btn[data-lang="javascript"].active {
+    border-color: #f0db4f;
+}
+
+/* TypeScript */
+.lang-btn[data-lang="typescript"] {
+    background: #3178c6;
+    color: #ffffff;
+}
+.lang-btn[data-lang="typescript"]:hover,
+.lang-btn[data-lang="typescript"].active {
+    border-color: #4b9bd5;
+}
+
+/* React */
+.lang-btn[data-lang="react"] {
+    background: #20232a;
+    color: #61dafb;
+}
+.lang-btn[data-lang="react"]:hover,
+.lang-btn[data-lang="react"].active {
+    border-color: #61dafb;
+}
+
+/* Angular */
+.lang-btn[data-lang="angular"] {
+    background: #dd0031;
+    color: #ffffff;
+}
+.lang-btn[data-lang="angular"]:hover,
+.lang-btn[data-lang="angular"].active {
+    border-color: #ff4b5c;
+}
+
+/* Vue.js */
+.lang-btn[data-lang="vue"] {
+    background: #42b883;
+    color: #ffffff;
+}
+.lang-btn[data-lang="vue"]:hover,
+.lang-btn[data-lang="vue"].active {
+    border-color: #35495e;
+}
+
+/* Svelte */
+.lang-btn[data-lang="svelte"] {
+    background: #ff3e00;
+    color: #ffffff;
+}
+.lang-btn[data-lang="svelte"]:hover,
+.lang-btn[data-lang="svelte"].active {
+    border-color: #ff6a3d;
+}
+
+/* Next.js */
+.lang-btn[data-lang="nextjs"] {
+    background: #000000;
+    color: #ffffff;
+}
+.lang-btn[data-lang="nextjs"]:hover,
+.lang-btn[data-lang="nextjs"].active {
+    border-color: #666666;
+}
+
+/* Tailwind CSS */
+.lang-btn[data-lang="tailwind"] {
+    background: #06b6d4;
+    color: #ffffff;
+}
+.lang-btn[data-lang="tailwind"]:hover,
+.lang-btn[data-lang="tailwind"].active {
+    border-color: #38bdf8;
+}
+
+
+        /* ============================================
+           MAIN CONTENT AREA
+           ============================================ */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .intro-section {
+            background: var(--bg-card);
+            border-radius: var(--border-radius-large);
+            padding: 50px;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .intro-section h2 {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--highlight-color);
+        }
+
+        .intro-section p {
+            font-size: 1.15rem;
+            color: #555;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        /* ============================================
+           ROADMAP CONTENT STYLES
+           ============================================ */
+        .roadmap-container {
+            display: none;
+            background: var(--bg-card);
+            border-radius: var(--border-radius-large);
+            padding: 50px;
+            box-shadow: var(--shadow-heavy);
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .roadmap-container.active {
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .roadmap-header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .roadmap-header h2 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .roadmap-header .tagline {
+            font-size: 1.3rem;
+            color: #666;
+            font-style: italic;
+        }
+
+        .language-meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: var(--border-radius);
+        }
+
+        .meta-item {
+            text-align: center;
+            padding: 15px;
+        }
+
+        .meta-label {
+            font-size: 0.85rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .meta-value {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        /* ============================================
+           ROADMAP SECTIONS
+           ============================================ */
+        .roadmap-section {
+            margin-bottom: 50px;
+            padding: 35px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
+            border-radius: var(--border-radius);
+            border-left: 5px solid var(--highlight-color);
+            position: relative;
+        }
+
+        .roadmap-section::before {
+            content: attr(data-step);
+            position: absolute;
+            top: -15px;
+            left: 30px;
+            background: var(--highlight-color);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .roadmap-section h3 {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin: 15px 0 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px dashed #ccc;
+        }
+
+        .roadmap-section h4 {
+            font-size: 1.3rem;
+            color: var(--accent-color);
+            margin: 25px 0 15px;
+            padding-left: 15px;
+            border-left: 4px solid var(--highlight-color);
+        }
+
+        .roadmap-section p {
+            font-size: 1.05rem;
+            color: #555;
+            margin-bottom: 15px;
+            text-align: justify;
+            line-height: 1.9;
+        }
+
+        .roadmap-section ul {
+            list-style: none;
+            padding-left: 25px;
+        }
+
+        .roadmap-section li {
+            position: relative;
+            padding: 10px 0 10px 30px;
+            font-size: 1.02rem;
+            color: #444;
+            line-height: 1.8;
+        }
+
+        .roadmap-section li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--highlight-color);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px 30px;
+            border-radius: var(--border-radius);
+            margin: 25px 0;
+        }
+
+        .highlight-box h5 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .highlight-box p {
+            color: rgba(255,255,255,0.95);
+            margin-bottom: 0;
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 25px 30px;
+            border-radius: var(--border-radius);
+            margin: 25px 0;
+        }
+
+        .tip-box {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 25px 30px;
+            border-radius: var(--border-radius);
+            margin: 25px 0;
+        }
+
+        .code-example {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px 25px;
+            border-radius: var(--border-radius);
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.95rem;
+            overflow-x: auto;
+            line-height: 1.6;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+            margin: 30px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--highlight-color), var(--accent-color));
+            border-radius: 3px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding: 20px 25px;
+            margin-bottom: 25px;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-light);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -37px;
+            top: 25px;
+            width: 15px;
+            height: 15px;
+            background: var(--highlight-color);
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: var(--shadow-light);
+        }
+
+        .timeline-item h5 {
+            font-size: 1.15rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .timeline-item span {
+            font-size: 0.85rem;
+            color: var(--highlight-color);
+            font-weight: 600;
+        }
+
+        /* ============================================
+           PROGRESS TRACKER
+           ============================================ */
+        .progress-tracker {
+            position: fixed;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: white;
+            padding: 20px 15px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-heavy);
+            z-index: 100;
+            display: none;
+        }
+
+        .progress-tracker.visible {
+            display: block;
+        }
+
+        .progress-dot {
+            width: 12px;
+            height: 12px;
+            background: #ddd;
+            border-radius: 50%;
+            margin: 15px auto;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .progress-dot:hover {
+            background: var(--accent-color);
+            transform: scale(1.3);
+        }
+
+        .progress-dot.active {
+            background: var(--highlight-color);
+            box-shadow: 0 0 10px var(--highlight-color);
+        }
+
+        /* ============================================
+           SCROLL TO TOP BUTTON
+           ============================================ */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--highlight-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            box-shadow: var(--shadow-medium);
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition-medium);
+            z-index: 1000;
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            background: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        /* ============================================
+   FOOTER STYLES
+   ============================================ */
+
+footer {
+    background: var(--primary-color);
+    color: var(--text-primary);
+    padding: 60px 20px 30px;
+    margin-top: 60px;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+}
+
+/* Footer Headings – WHITE */
+.footer-section h4 {
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+    color: #ffffff; /* changed to white */
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.footer-section p {
+    line-height: 1.9;
+    opacity: 0.85;
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section li {
+    padding: 8px 0;
+    opacity: 0.85;
+    transition: opacity var(--transition-fast);
+}
+
+.footer-section li:hover {
+    opacity: 1;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 40px;
+    margin-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+.footer-section h4::after {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 2px;
+    margin-top: 8px;
+    background: rgba(255,255,255,0.4);
+    border-radius: 2px;
+}
+
+
+ /* ============================================
+   HEADER SECTION 
+   ============================================ */
+
+/* ============================================
+   HERO HEADER EFFECT
+   ============================================ */
+
+.hero-header {
+    position: relative;
+    padding: 110px 24px 100px;
+    text-align: center;
+    overflow: hidden;
+
+    background: linear-gradient(
+        135deg,
+        #4f46e5 0%,
+        #6366f1 45%,
+        #3b82f6 100%
+    );
+}
+
+/* Soft glow background */
+.hero-header::before {
+    content: "";
+    position: absolute;
+    inset: -40%;
+    background: radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.18) 0%,
+        transparent 60%
+    );
+    animation: heroGlow 8s ease-in-out infinite;
+}
+
+/* Floating blur accent */
+.hero-header::after {
+    content: "";
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    top: -120px;
+    right: -120px;
+    background: radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.25),
+        transparent 70%
+    );
+    filter: blur(60px);
+}
+
+/* Title */
+.hero-title {
+    position: relative;
+    z-index: 2;
+    margin: 0;
+}
+
+/* Gradient text + glow */
+.hero-title span {
+    display: inline-block;
+    font-size: clamp(2.8rem, 5vw, 3.6rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+
+    background: linear-gradient(
+        90deg,
+        #ffffff,
+        #dbeafe,
+        #93c5fd
+    );
+    background-size: 200% auto;
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+
+    text-shadow:
+        0 6px 30px rgba(255, 255, 255, 0.35);
+
+    animation: heroTextFlow 6s ease infinite;
+}
+
+/* ======================
+   ANIMATIONS
+   ====================== */
+
+@keyframes heroGlow {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.6;
+    }
+    50% {
+        transform: scale(1.15);
+        opacity: 0.85;
+    }
+}
+
+@keyframes heroTextFlow {
+    0% {
+        background-position: 0% center;
+    }
+    100% {
+        background-position: 200% center;
+    }
+}
+
+/* ======================
+   RESPONSIVE
+   ====================== */
+
+@media (max-width: 768px) {
+    .hero-header {
+        padding: 80px 16px 70px;
+    }
+
+    .hero-title span {
+        font-size: 2.2rem;
+        letter-spacing: 1px;
+    }
+}
+
+/* ============================================
+   STAT BOXES – WHITE UI CARDS (NO TRANSPARENCY)
+   ============================================ */
+
+.header-stats {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 26px;
+    position: relative;
+    z-index: 2;
+}
+
+/* White card */
+.stat-item {
+    background: #ffffff; /* PURE WHITE */
+    border-radius: 24px;
+    padding: 26px 20px;
+    text-align: center;
+
+    box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.08),
+        0 2px 6px rgba(0, 0, 0, 0.05);
+
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* Subtle lift on hover */
+.stat-item:hover {
+    transform: translateY(-6px);
+    box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.12),
+        0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* Gradient number (violet → pink like image) */
+.stat-number {
+    display: block;
+    font-size: 2.4rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+
+    background: linear-gradient(
+        90deg,
+        #7c3aed,  /* violet */
+        #a855f7,
+        #ec4899   /* pink */
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Label */
+.stat-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #94a3b8; /* soft grey */
+}
+
+/* ============================================
+   HERO MICRO-ANIMATION (VERY SUBTLE)
+   ============================================ */
+
+.stat-item {
+    animation: statFloat 6s ease-in-out infinite;
+}
+
+.stat-item:nth-child(2) { animation-delay: 0.6s; }
+.stat-item:nth-child(3) { animation-delay: 1.2s; }
+.stat-item:nth-child(4) { animation-delay: 1.8s; }
+
+@keyframes statFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-4px);
+    }
+}
+
+/* ============================================
+   MOBILE REFINEMENT
+   ============================================ */
+
+@media (max-width: 768px) {
+    .stat-item {
+        padding: 20px 16px;
+        border-radius: 20px;
+    }
+
+    .stat-number {
+        font-size: 2rem;
+    }
+
+    .stat-label {
+        font-size: 0.8rem;
+    }
+}
+ 
+ /* ============================================
+   FOOTER AI TOOL CARDS
+   ============================================ */
+
+.ai-tools h4 {
+    color: #ffffff;
+}
+
+/* Card container */
+.ai-tool-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 14px;
+    margin-top: 20px;
+}
+
+/* Individual card */
+.ai-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    background: #ffffff;
+    padding: 12px 14px;
+    border-radius: 14px;
+
+    text-decoration: none;
+    color: #475569;
+
+    font-size: 0.85rem;
+    font-weight: 600;
+
+    box-shadow:
+        0 6px 18px rgba(0, 0, 0, 0.08);
+
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Hover effect */
+.ai-card:hover {
+    transform: translateY(-4px);
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.14);
+}
+
+/* Icon styling */
+.ai-card img {
+    width: 20px;
+    height: 20px;
+    filter: grayscale(1) brightness(0.3); /* NOT blue */
+}
+
+/* Text */
+.ai-card span {
+    white-space: nowrap;
+}
+
+/* ============================================
+   STAR PROJECTS – FOOTER CARDS
+   ============================================ */
+
+.star-projects h4 {
+    color: #ffffff;
+}
+
+/* Container */
+.star-project-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px;
+    margin-top: 20px;
+}
+
+/* Card */
+.star-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    background: #ffffff;
+    padding: 14px 16px;
+    border-radius: 16px;
+
+    text-decoration: none;
+    color: #475569;
+
+    font-size: 0.9rem;
+    font-weight: 600;
+
+    box-shadow:
+        0 6px 18px rgba(0, 0, 0, 0.08);
+
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Hover effect */
+.star-card:hover {
+    transform: translateY(-4px);
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.14);
+}
+
+/* Star icon */
+.star-icon {
+    width: 32px;
+    height: 32px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+
+    background: linear-gradient(
+        135deg,
+        #7c3aed,
+        #a855f7,
+        #ec4899
+    );
+
+    color: #ffffff;
+    font-size: 1rem;
+    line-height: 1;
+}
+
+/* Project name */
+.star-text {
+    white-space: nowrap;
+}
+/* ============================================
+   FOOTER – MODERN SMART PROJECT STYLE
+   ============================================ */
+
+.site-footer {
+    background: linear-gradient(180deg, #0f172a, #020617);
+    color: #cbd5f5;
+    padding: 80px 20px 30px;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 50px;
+}
+
+/* Brand section */
+.footer-brand h3 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 14px;
+}
+
+.footer-brand p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: #94a3b8;
+}
+
+/* Link sections */
+.footer-links h4 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #e2e8f0;
+    margin-bottom: 14px;
+}
+
+.footer-links ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li {
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+    color: #94a3b8;
+}
+
+.footer-links a {
+    color: #94a3b8;
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.footer-links a:hover {
+    color: #60a5fa;
+}
+
+/* Bottom bar */
+.footer-bottom {
+    margin-top: 60px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(148, 163, 184, 0.15);
+    text-align: center;
+}
+
+.footer-bottom p {
+    font-size: 0.8rem;
+    color: #64748b;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 900px) {
+    .footer-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+    }
+}
+
+@media (max-width: 520px) {
+    .footer-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ============================================
+   STAR / LIKE BUTTON – SMART PROJECT STYLE
+   ============================================ */
+
+.star-like-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 14px 26px;
+    border-radius: 999px;
+
+    background: linear-gradient(
+        135deg,
+        #facc15,
+        #f59e0b
+    );
+    color: #1e293b;
+
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: none;
+
+    box-shadow:
+        0 10px 25px rgba(245, 158, 11, 0.35);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+/* Star icon */
+.star-icon {
+    font-size: 1.1rem;
+    line-height: 1;
+    transition: transform 0.3s ease;
+}
+
+/* Hover */
+.star-like-btn:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        0 16px 35px rgba(245, 158, 11, 0.5);
+}
+
+/* Hover star animation */
+.star-like-btn:hover .star-icon {
+    transform: rotate(20deg) scale(1.2);
+}
+
+/* Active (click feedback) */
+.star-like-btn:active {
+    transform: scale(0.96);
+}
+
+/* ============================================
+   CONTACT US – SMART PROJECT STYLE
+   ============================================ */
+
+.contact-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+/* Button */
+.contact-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 14px 28px;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+
+    background: linear-gradient(
+        135deg,
+        #6366f1,
+        #3b82f6
+    );
+    color: #ffffff;
+
+    font-size: 0.95rem;
+    font-weight: 700;
+
+    box-shadow: 0 10px 28px rgba(59, 130, 246, 0.35);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+/* Icon */
+.contact-icon {
+    font-size: 1.1rem;
+}
+
+/* Hover */
+.contact-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 36px rgba(59, 130, 246, 0.5);
+}
+
+/* Hidden email */
+.contact-email {
+    position: absolute;
+    left: 50%;
+    top: 120%;
+    transform: translateX(-50%) translateY(6px);
+
+    background: #0f172a;
+    color: #e5e7eb;
+    padding: 10px 16px;
+    border-radius: 10px;
+
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+
+    opacity: 0;
+    pointer-events: none;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+
+    transition:
+        opacity 0.25s ease,
+        transform 0.25s ease;
+}
+
+/* Reveal on hover */
+.contact-wrapper:hover .contact-email {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+    pointer-events: auto;
+}
+
+/* Email hover */
+.contact-email:hover {
+    color: #60a5fa;
+}
+
+
+    </style>
+</head>
+<body>
+    <!-- ============================================
+         HEADER SECTION
+         ============================================ -->
+   <header class="hero-header">
+    <h1 class="hero-title">
+        <span>Frontend Languages Roadmap</span>
+    </h1>
+        <p>
+    Frontend development is more than writing code — it’s about crafting experiences that
+    people see, feel, and remember. This roadmap will take you from simple layouts to
+    powerful, interactive interfaces that respond beautifully to every user action.
+    No matter where you begin, this journey is about turning imagination into reality,
+    one component at a time.
+</p>
+
+        <div class="header-stats">
+            <div class="stat-item">
+                <span class="stat-number">10</span>
+                <span class="stat-label">Languages Covered</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">50+</span>
+                <span class="stat-label">Learning Topics</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">100+</span>
+                <span class="stat-label">Best Practices</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">2026</span>
+                <span class="stat-label">Updated Guide</span>
+            </div>
+        </div>
+    </header>
+
+   <!-- ============================================
+     NAVIGATION SECTION
+     ============================================ -->
+<nav>
+    <div class="nav-container">
+        <div class="nav-particles"></div>
+       </div>
+        <div class="footer-section ai-tools">
+    <h4>Select a Fronted Programming Language to View Its Complete Roadmap</h4>
+        <div class="language-buttons">
+            <button class="lang-btn" data-lang="html">HTML</button>
+            <button class="lang-btn" data-lang="css">CSS</button>
+            <button class="lang-btn" data-lang="javascript">JavaScript</button>
+            <button class="lang-btn" data-lang="typescript">TypeScript</button>
+            <button class="lang-btn" data-lang="react">React</button>
+            <button class="lang-btn" data-lang="angular">Angular</button>
+            <button class="lang-btn" data-lang="vue">Vue.js</button>
+            <button class="lang-btn" data-lang="svelte">Svelte</button>
+            <button class="lang-btn" data-lang="nextjs">Next.js</button>
+            <button class="lang-btn" data-lang="tailwind">Tailwind CSS</button>
+        </div>
+    </div>
+</nav>
+
+   <!-- ============================================
+     MAIN CONTENT SECTION
+     ============================================ -->
+<main>
+    <!-- Introduction Section -->
+    <section class="intro-section" id="intro">
+        <h2>Understanding Frontend Development</h2>
+
+        <p>
+            Frontend development focuses on building the visual and interactive parts of a website
+            or web application that users directly interact with. It involves creating responsive,
+            accessible, and visually appealing interfaces using core web technologies such as
+            HTML, CSS, and JavaScript.
+        </p>
+
+        <p>
+            A frontend developer translates design concepts into functional user interfaces,
+            ensuring that layouts adapt smoothly across devices and browsers. This includes
+            handling navigation, animations, form interactions, performance optimization, and
+            seamless communication with backend services through APIs.
+        </p>
+
+        <p>
+            Modern frontend development goes beyond static pages. It includes component-based
+            architectures, state management, client-side routing, and the use of powerful
+            frameworks and libraries such as React, Angular, Vue, and modern CSS systems.
+        </p>
+
+        <p>
+            Choosing the right frontend technology stack is essential for building scalable,
+            maintainable, and high-performance applications. This roadmap will guide you through
+            core fundamentals, tools, frameworks, and best practices to help you become a
+            proficient frontend developer.
+        </p>
+    </section>
+</main>
+
+        <!-- ============================================
+     HTML ROADMAP
+     ============================================ -->
+<div class="roadmap-container" id="html-roadmap">
+    <div class="roadmap-header">
+        <h2 style="color: #e34f26;">HTML Frontend Development Roadmap</h2>
+        <p class="tagline">"Structure is the foundation of every great web experience."</p>
+
+        <div class="language-meta">
+            <div class="meta-item">
+                <div class="meta-label">Standardized By</div>
+                <div class="meta-value">W3C & WHATWG</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">First Released</div>
+                <div class="meta-value">1993</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">Type</div>
+                <div class="meta-value">Markup Language</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">Latest Version</div>
+                <div class="meta-value">HTML5</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">Primary Role</div>
+                <div class="meta-value">Web Structure</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Phase 1 -->
+    <div class="roadmap-section" data-step="Phase 1">
+        <h3>HTML Fundamentals</h3>
+        <p>
+            HTML (HyperText Markup Language) is the backbone of the web. It defines the structure
+            and meaning of web content. Every website, application, and web interface starts
+            with HTML.
+        </p>
+
+        <h4>Core Concepts</h4>
+        <ul>
+            <li>
+                <strong>Basic Document Structure:</strong> Understanding <code>&lt;!DOCTYPE&gt;</code>,
+                <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, and <code>&lt;body&gt;</code>.
+                Learn how browsers parse and render HTML documents.
+            </li>
+            <li>
+                <strong>Text Elements:</strong> Headings, paragraphs, lists, links, and inline
+                formatting tags. Learn semantic meaning, not just visual appearance.
+            </li>
+            <li>
+                <strong>Media Elements:</strong> Images, audio, video, and embedding external
+                resources using <code>&lt;img&gt;</code>, <code>&lt;video&gt;</code>, and
+                <code>&lt;iframe&gt;</code>.
+            </li>
+            <li>
+                <strong>Links & Navigation:</strong> Anchor tags, internal vs external links,
+                accessibility considerations, and SEO-friendly navigation structures.
+            </li>
+        </ul>
+
+        <div class="highlight-box">
+            <h5>Pro Tip</h5>
+            <p>
+                Always write clean, semantic HTML. Avoid unnecessary divs and focus on meaning,
+                not styling. Good HTML makes CSS and JavaScript significantly easier.
+            </p>
+        </div>
+    </div>
+
+    <!-- Phase 2 -->
+    <div class="roadmap-section" data-step="Phase 2">
+        <h3>Semantic HTML & Accessibility</h3>
+        <p>
+            Semantic HTML improves accessibility, SEO, and maintainability. It ensures that
+            content is understandable by screen readers, search engines, and assistive tools.
+        </p>
+
+        <h4>Essential Topics</h4>
+        <ul>
+            <li>
+                <strong>Semantic Elements:</strong> <code>&lt;header&gt;</code>,
+                <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>,
+                <code>&lt;article&gt;</code>, <code>&lt;footer&gt;</code>.
+            </li>
+            <li>
+                <strong>Forms & Inputs:</strong> Input types, labels, validation attributes,
+                fieldsets, and accessibility-friendly form structures.
+            </li>
+            <li>
+                <strong>ARIA Basics:</strong> Roles, labels, and attributes to improve accessibility
+                when semantic HTML alone is insufficient.
+            </li>
+            <li>
+                <strong>SEO Fundamentals:</strong> Meta tags, headings hierarchy, alt text,
+                and crawlable document structure.
+            </li>
+        </ul>
+    </div>
+
+    <!-- Phase 3 -->
+    <div class="roadmap-section" data-step="Phase 3">
+        <h3>HTML with CSS & JavaScript Integration</h3>
+        <p>
+            HTML does not work in isolation. It serves as the foundation upon which CSS styles
+            and JavaScript interactivity are applied.
+        </p>
+
+        <h4>Integration Topics</h4>
+        <ul>
+            <li>
+                <strong>Linking CSS:</strong> External stylesheets, internal styles, and inline styles.
+                Understanding cascade and specificity impact.
+            </li>
+            <li>
+                <strong>JavaScript Integration:</strong> Script placement, defer vs async,
+                DOM structure awareness.
+            </li>
+            <li>
+                <strong>Data Attributes:</strong> Using <code>data-*</code> attributes to store
+                structured information for JavaScript logic.
+            </li>
+        </ul>
+
+        <div class="tip-box">
+            <h5>Best Practice</h5>
+            <p>
+                HTML should define structure only. Avoid embedding logic or styling concerns
+                directly into your markup.
+            </p>
+        </div>
+    </div>
+
+    <!-- Phase 4 -->
+    <div class="roadmap-section" data-step="Phase 4">
+        <h3>Performance & Best Practices</h3>
+        <p>
+            Efficient HTML improves loading speed, SEO ranking, and user experience.
+        </p>
+
+        <ul>
+            <li>
+                <strong>Clean Markup:</strong> Remove unused elements, avoid deeply nested structures.
+            </li>
+            <li>
+                <strong>Image Optimization:</strong> Responsive images using <code>srcset</code>
+                and modern formats.
+            </li>
+            <li>
+                <strong>Validation:</strong> Validate HTML using W3C validator to avoid rendering
+                issues.
+            </li>
+        </ul>
+    </div>
+
+    <!-- Phase 5 -->
+    <div class="roadmap-section" data-step="Phase 5">
+        <h3>Learning Timeline</h3>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <span>Week 1–2</span>
+                <h5>HTML Basics</h5>
+                <p>Document structure, text elements, links, media</p>
+            </div>
+            <div class="timeline-item">
+                <span>Week 3–4</span>
+                <h5>Forms & Semantics</h5>
+                <p>Forms, semantic tags, accessibility basics</p>
+            </div>
+            <div class="timeline-item">
+                <span>Month 2</span>
+                <h5>Integration</h5>
+                <p>HTML with CSS and JavaScript workflows</p>
+            </div>
+            <div class="timeline-item">
+                <span>Month 3+</span>
+                <h5>Best Practices</h5>
+                <p>SEO, performance, accessibility mastery</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+        <!-- ============================================
+     CSS ROADMAP
+     ============================================ -->
+<div class="roadmap-container" id="css-roadmap">
+    <div class="roadmap-header">
+        <h2 style="color: #264de4;">CSS Frontend Development Roadmap</h2>
+        <p class="tagline">"Design is intelligence made visible."</p>
+
+        <div class="language-meta">
+            <div class="meta-item">
+                <div class="meta-label">Standardized By</div>
+                <div class="meta-value">W3C</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">First Released</div>
+                <div class="meta-value">1996</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">Type</div>
+                <div class="meta-value">Style Sheet Language</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">Latest Version</div>
+                <div class="meta-value">CSS3 (Modular)</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">Primary Role</div>
+                <div class="meta-value">Presentation & Layout</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Phase 1 -->
+    <div class="roadmap-section" data-step="Phase 1">
+        <h3>CSS Fundamentals</h3>
+        <p>
+            CSS (Cascading Style Sheets) controls the visual appearance of web content.
+            It defines layout, colors, typography, spacing, and responsiveness.
+        </p>
+
+        <h4>Core Concepts</h4>
+        <ul>
+            <li>
+                <strong>CSS Syntax & Selectors:</strong> Type, class, ID, attribute selectors,
+                combinators, and pseudo-classes.
+            </li>
+            <li>
+                <strong>Box Model:</strong> Content, padding, border, margin, and box-sizing.
+                Understanding spacing is critical for layout accuracy.
+            </li>
+            <li>
+                <strong>Units & Values:</strong> px, %, em, rem, vw, vh, and calc().
+            </li>
+            <li>
+                <strong>Colors & Backgrounds:</strong> HEX, RGB, RGBA, HSL, gradients, images.
+            </li>
+        </ul>
+
+        <div class="highlight-box">
+            <h5>Pro Tip</h5>
+            <p>
+                Master the box model early. Most layout bugs are spacing or sizing issues.
+            </p>
+        </div>
+    </div>
+
+    <!-- Phase 2 -->
+    <div class="roadmap-section" data-step="Phase 2">
+        <h3>Layout & Positioning</h3>
+        <p>
+            Modern CSS provides powerful layout systems that eliminate the need for hacks.
+        </p>
+
+        <h4>Layout Techniques</h4>
+        <ul>
+            <li>
+                <strong>Display Properties:</strong> block, inline, inline-block, none.
+            </li>
+            <li>
+                <strong>Positioning:</strong> static, relative, absolute, fixed, sticky.
+            </li>
+            <li>
+                <strong>Flexbox:</strong> One-dimensional layouts, alignment, ordering.
+            </li>
+            <li>
+                <strong>CSS Grid:</strong> Two-dimensional layouts, grid areas, auto-fit, minmax().
+            </li>
+        </ul>
+    </div>
+
+    <!-- Phase 3 -->
+    <div class="roadmap-section" data-step="Phase 3">
+        <h3>Responsive Design</h3>
+        <p>
+            Responsive design ensures layouts adapt to all screen sizes and devices.
+        </p>
+
+        <h4>Key Topics</h4>
+        <ul>
+            <li>
+                <strong>Media Queries:</strong> Breakpoints, orientation, device capabilities.
+            </li>
+            <li>
+                <strong>Fluid Layouts:</strong> Percent-based layouts and flexible units.
+            </li>
+            <li>
+                <strong>Mobile-First Design:</strong> Designing from small to large screens.
+            </li>
+            <li>
+                <strong>Responsive Images:</strong> max-width, aspect-ratio, object-fit.
+            </li>
+        </ul>
+
+        <div class="tip-box">
+            <h5>Best Practice</h5>
+            <p>
+                Design mobile-first. It forces clarity and improves performance.
+            </p>
+        </div>
+    </div>
+
+    <!-- Phase 4 -->
+    <div class="roadmap-section" data-step="Phase 4">
+        <h3>Advanced CSS</h3>
+        <p>
+            Advanced CSS enables animations, interactivity, and maintainable architecture.
+        </p>
+
+        <ul>
+            <li>
+                <strong>Transitions & Animations:</strong> keyframes, timing functions.
+            </li>
+            <li>
+                <strong>Pseudo-elements:</strong> ::before, ::after for decorative content.
+            </li>
+            <li>
+                <strong>CSS Variables:</strong> Custom properties for theming.
+            </li>
+            <li>
+                <strong>Specificity & Cascade:</strong> Inheritance, !important, layering.
+            </li>
+        </ul>
+    </div>
+
+    <!-- Phase 5 -->
+    <div class="roadmap-section" data-step="Phase 5">
+        <h3>CSS Architecture & Tooling</h3>
+        <p>
+            Large projects require scalable CSS patterns and tooling.
+        </p>
+
+        <ul>
+            <li>
+                <strong>Methodologies:</strong> BEM, OOCSS, SMACSS.
+            </li>
+            <li>
+                <strong>Preprocessors:</strong> Sass, nesting, mixins, variables.
+            </li>
+            <li>
+                <strong>Frameworks:</strong> Tailwind CSS, Bootstrap, utility-first CSS.
+            </li>
+            <li>
+                <strong>Performance:</strong> Critical CSS, reducing repaint & reflow.
+            </li>
+        </ul>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <span>Week 1–2</span>
+                <h5>CSS Basics</h5>
+                <p>Selectors, box model, colors, units</p>
+            </div>
+            <div class="timeline-item">
+                <span>Week 3–4</span>
+                <h5>Layouts</h5>
+                <p>Flexbox, Grid, positioning</p>
+            </div>
+            <div class="timeline-item">
+                <span>Month 2</span>
+                <h5>Responsive Design</h5>
+                <p>Media queries, mobile-first layouts</p>
+            </div>
+            <div class="timeline-item">
+                <span>Month 3+</span>
+                <h5>Advanced & Architecture</h5>
+                <p>Animations, variables, frameworks</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+       
+
+        <!-- ============================================
+     JAVASCRIPT ROADMAP
+     ============================================ -->
+<div class="roadmap-container" id="javascript-roadmap">
+    <div class="roadmap-header">
+        <h2 style="color: #f7df1e;">JavaScript Frontend Development Roadmap</h2>
+        <p class="tagline">"JavaScript is the language of the web."</p>
+
+        <div class="language-meta">
+            <div class="meta-item">
+                <div class="meta-label">Created By</div>
+                <div class="meta-value">Brendan Eich</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">First Released</div>
+                <div class="meta-value">1995</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">Type</div>
+                <div class="meta-value">Programming Language</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">Standard</div>
+                <div class="meta-value">ECMAScript</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">Primary Role</div>
+                <div class="meta-value">Logic & Interactivity</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Phase 1 -->
+    <div class="roadmap-section" data-step="Phase 1">
+        <h3>JavaScript Fundamentals</h3>
+        <p>
+            JavaScript adds behavior and logic to web pages. It enables interaction, dynamic
+            content, and client-side processing.
+        </p>
+
+        <h4>Core Concepts</h4>
+        <ul>
+            <li>
+                <strong>Variables & Data Types:</strong> var, let, const, primitive types,
+                reference types, type coercion.
+            </li>
+            <li>
+                <strong>Operators & Control Flow:</strong> conditionals, loops, logical operators,
+                switch statements.
+            </li>
+            <li>
+                <strong>Functions:</strong> function declarations, expressions, arrow functions,
+                parameters, return values.
+            </li>
+            <li>
+                <strong>Scope & Hoisting:</strong> global vs block scope, execution context.
+            </li>
+        </ul>
+
+        <div class="highlight-box">
+            <h5>Pro Tip</h5>
+            <p>
+                Prefer <code>const</code> by default. Mutability causes bugs.
+            </p>
+        </div>
+    </div>
+
+    <!-- Phase 2 -->
+    <div class="roadmap-section" data-step="Phase 2">
+        <h3>DOM Manipulation & Events</h3>
+        <p>
+            JavaScript interacts with HTML through the DOM, enabling dynamic UI updates.
+        </p>
+
+        <h4>Essential Topics</h4>
+        <ul>
+            <li>
+                <strong>DOM Selection:</strong> querySelector, querySelectorAll.
+            </li>
+            <li>
+                <strong>DOM Manipulation:</strong> creating, updating, and removing elements.
+            </li>
+            <li>
+                <strong>Events:</strong> click, input, submit, event propagation, delegation.
+            </li>
+            <li>
+                <strong>Forms Handling:</strong> validation, user input processing.
+            </li>
+        </ul>
+    </div>
+
+    <!-- Phase 3 -->
+    <div class="roadmap-section" data-step="Phase 3">
+        <h3>Asynchronous JavaScript</h3>
+        <p>
+            Modern web applications rely heavily on asynchronous operations.
+        </p>
+
+        <h4>Async Concepts</h4>
+        <ul>
+            <li>
+                <strong>Callbacks:</strong> understanding asynchronous execution.
+            </li>
+            <li>
+                <strong>Promises:</strong> then, catch, finally, chaining.
+            </li>
+            <li>
+                <strong>Async / Await:</strong> cleaner asynchronous code.
+            </li>
+            <li>
+                <strong>Fetch API:</strong> consuming REST APIs, handling JSON.
+            </li>
+        </ul>
+
+        <div class="tip-box">
+            <h5>Best Practice</h5>
+            <p>
+                Always handle errors in async code. Never assume a request will succeed.
+            </p>
+        </div>
+    </div>
+
+    <!-- Phase 4 -->
+    <div class="roadmap-section" data-step="Phase 4">
+        <h3>Advanced JavaScript Concepts</h3>
+        <p>
+            Advanced concepts separate junior developers from professionals.
+        </p>
+
+        <ul>
+            <li>
+                <strong>Closures:</strong> functions remembering lexical scope.
+            </li>
+            <li>
+                <strong>Prototypes & Inheritance:</strong> how JavaScript objects work.
+            </li>
+            <li>
+                <strong>this Keyword:</strong> context binding, call, apply, bind.
+            </li>
+            <li>
+                <strong>Modules:</strong> ES modules, import/export.
+            </li>
+        </ul>
+    </div>
+
+    <!-- Phase 5 -->
+    <div class="roadmap-section" data-step="Phase 5">
+        <h3>Modern JavaScript & Tooling</h3>
+        <p>
+            Production JavaScript requires tooling, structure, and best practices.
+        </p>
+
+        <ul>
+            <li>
+                <strong>ES6+ Features:</strong> destructuring, spread operator, optional chaining.
+            </li>
+            <li>
+                <strong>Build Tools:</strong> Vite, Webpack, bundling concepts.
+            </li>
+            <li>
+                <strong>Code Quality:</strong> linting, formatting, debugging.
+            </li>
+            <li>
+                <strong>Framework Readiness:</strong> preparing for React, Vue, Angular.
+            </li>
+        </ul>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <span>Week 1–2</span>
+                <h5>JavaScript Basics</h5>
+                <p>Syntax, variables, functions, control flow</p>
+            </div>
+            <div class="timeline-item">
+                <span>Week 3–4</span>
+                <h5>DOM & Events</h5>
+                <p>Interactivity, form handling</p>
+            </div>
+            <div class="timeline-item">
+                <span>Month 2</span>
+                <h5>Async JavaScript</h5>
+                <p>Promises, async/await, APIs</p>
+            </div>
+            <div class="timeline-item">
+                <span>Month 3+</span>
+                <h5>Advanced & Modern JS</h5>
+                <p>Closures, modules, tooling</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================
+     TYPESCRIPT ROADMAP
+     ============================================ -->
+<div class="roadmap-container" id="typescript-roadmap">
+    <div class="roadmap-header">
+        <h2 style="color: #3178c6;">TypeScript Frontend Development Roadmap</h2>
+        <p class="tagline">"JavaScript that scales."</p>
+
+        <div class="language-meta">
+            <div class="meta-item">
+                <div class="meta-label">Developed By</div>
+                <div class="meta-value">Microsoft</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">First Released</div>
+                <div class="meta-value">2012</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">Type</div>
+                <div class="meta-value">Superset of JavaScript</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">Compiled To</div>
+                <div class="meta-value">JavaScript</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">Primary Role</div>
+                <div class="meta-value">Type Safety & Scalability</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Phase 1 -->
+    <div class="roadmap-section" data-step="Phase 1">
+        <h3>TypeScript Fundamentals</h3>
+        <p>
+            TypeScript adds static typing to JavaScript, helping developers catch errors early
+            and build more maintainable applications.
+        </p>
+
+        <h4>Core Concepts</h4>
+        <ul>
+            <li>
+                <strong>Basic Types:</strong> string, number, boolean, array, tuple, enum.
+            </li>
+            <li>
+                <strong>Type Inference:</strong> how TypeScript automatically determines types.
+            </li>
+            <li>
+                <strong>Union & Intersection Types:</strong> combining multiple types safely.
+            </li>
+            <li>
+                <strong>Any vs Unknown:</strong> understanding safe typing practices.
+            </li>
+        </ul>
+
+        <div class="highlight-box">
+            <h5>Pro Tip</h5>
+            <p>
+                Avoid <code>any</code>. Use <code>unknown</code> and narrow types properly.
+            </p>
+        </div>
+    </div>
+
+    <!-- Phase 2 -->
+    <div class="roadmap-section" data-step="Phase 2">
+        <h3>Functions, Interfaces & Types</h3>
+        <p>
+            TypeScript allows precise typing of functions, objects, and APIs.
+        </p>
+
+        <h4>Essential Topics</h4>
+        <ul>
+            <li>
+                <strong>Typed Functions:</strong> parameters, return types, optional and default values.
+            </li>
+            <li>
+                <strong>Interfaces:</strong> defining object shapes and contracts.
+            </li>
+            <li>
+                <strong>Type Aliases:</strong> creating reusable custom types.
+            </li>
+            <li>
+                <strong>Readonly & Optional Properties:</strong> immutability and flexibility.
+            </li>
+        </ul>
+    </div>
+
+    <!-- Phase 3 -->
+    <div class="roadmap-section" data-step="Phase 3">
+        <h3>Advanced TypeScript</h3>
+        <p>
+            Advanced typing enables powerful abstractions and safer large-scale applications.
+        </p>
+
+        <h4>Advanced Concepts</h4>
+        <ul>
+            <li>
+                <strong>Generics:</strong> writing reusable, type-safe components and functions.
+            </li>
+            <li>
+                <strong>Type Guards:</strong> narrowing types using custom checks.
+            </li>
+            <li>
+                <strong>Utility Types:</strong> Partial, Pick, Omit, Record, Readonly.
+            </li>
+            <li>
+                <strong>Discriminated Unions:</strong> safer conditional logic.
+            </li>
+        </ul>
+
+        <div class="tip-box">
+            <h5>Best Practice</h5>
+            <p>
+                Let the type system do the work. Complex logic should be reflected in types.
+            </p>
+        </div>
+    </div>
+
+    <!-- Phase 4 -->
+    <div class="roadmap-section" data-step="Phase 4">
+        <h3>TypeScript with Frontend Frameworks</h3>
+        <p>
+            TypeScript is deeply integrated with modern frontend frameworks.
+        </p>
+
+        <ul>
+            <li>
+                <strong>React with TypeScript:</strong> typing props, state, hooks.
+            </li>
+            <li>
+                <strong>Angular:</strong> TypeScript-first framework concepts.
+            </li>
+            <li>
+                <strong>Vue with TypeScript:</strong> Composition API and type inference.
+            </li>
+            <li>
+                <strong>Third-Party Types:</strong> using DefinitelyTyped and @types packages.
+            </li>
+        </ul>
+    </div>
+
+    <!-- Phase 5 -->
+    <div class="roadmap-section" data-step="Phase 5">
+        <h3>Tooling, Configuration & Best Practices</h3>
+        <p>
+            Proper configuration ensures TypeScript delivers maximum value.
+        </p>
+
+        <ul>
+            <li>
+                <strong>tsconfig.json:</strong> compiler options and strict mode.
+            </li>
+            <li>
+                <strong>Build Tools:</strong> Vite, Webpack, and Babel integration.
+            </li>
+            <li>
+                <strong>Linting & Formatting:</strong> ESLint, Prettier with TypeScript.
+            </li>
+            <li>
+                <strong>Code Quality:</strong> refactoring, testing, maintainability.
+            </li>
+        </ul>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <span>Week 1–2</span>
+                <h5>TypeScript Basics</h5>
+                <p>Types, inference, interfaces</p>
+            </div>
+            <div class="timeline-item">
+                <span>Week 3–4</span>
+                <h5>Advanced Types</h5>
+                <p>Generics, utility types</p>
+            </div>
+            <div class="timeline-item">
+                <span>Month 2</span>
+                <h5>Framework Integration</h5>
+                <p>React / Angular / Vue with TS</p>
+            </div>
+            <div class="timeline-item">
+                <span>Month 3+</span>
+                <h5>Tooling & Architecture</h5>
+                <p>Strict configs, scalable codebases</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================
+     REACT ROADMAP
+     ============================================ -->
+<div class="roadmap-container" id="react-roadmap">
+    <div class="roadmap-header">
+        <h2 style="color: #61dafb;">React Frontend Development Roadmap</h2>
+        <p class="tagline">"Build user interfaces from reusable components."</p>
+
+        <div class="language-meta">
+            <div class="meta-item">
+                <div class="meta-label">Created By</div>
+                <div class="meta-value">Facebook (Meta)</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">First Released</div>
+                <div class="meta-value">2013</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">Type</div>
+                <div class="meta-value">JavaScript Library</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">Core Concept</div>
+                <div class="meta-value">Component-Based UI</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">Primary Role</div>
+                <div class="meta-value">Frontend UI Development</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Phase 1 -->
+    <div class="roadmap-section" data-step="Phase 1">
+        <h3>React Fundamentals</h3>
+        <p>
+            React enables developers to build dynamic user interfaces using reusable,
+            declarative components.
+        </p>
+
+        <h4>Core Concepts</h4>
+        <ul>
+            <li>
+                <strong>JSX:</strong> JavaScript syntax extension for describing UI structure.
+            </li>
+            <li>
+                <strong>Components:</strong> Functional components and component composition.
+            </li>
+            <li>
+                <strong>Props:</strong> Passing data between components.
+            </li>
+            <li>
+                <strong>State:</strong> Managing local component state.
+            </li>
+        </ul>
+
+        <div class="highlight-box">
+            <h5>Pro Tip</h5>
+            <p>
+                Think in components. Break UI into small, reusable pieces.
+            </p>
+        </div>
+    </div>
+
+    <!-- Phase 2 -->
+    <div class="roadmap-section" data-step="Phase 2">
+        <h3>Hooks & Component Lifecycle</h3>
+        <p>
+            Hooks allow you to use state and lifecycle features without writing classes.
+        </p>
+
+        <h4>Essential Hooks</h4>
+        <ul>
+            <li>
+                <strong>useState:</strong> Managing local state.
+            </li>
+            <li>
+                <strong>useEffect:</strong> Side effects and lifecycle behavior.
+            </li>
+            <li>
+                <strong>useContext:</strong> Sharing global state.
+            </li>
+            <li>
+                <strong>Custom Hooks:</strong> Reusable logic patterns.
+            </li>
+        </ul>
+    </div>
+
+    <!-- Phase 3 -->
+    <div class="roadmap-section" data-step="Phase 3">
+        <h3>Routing & State Management</h3>
+        <p>
+            Real-world applications require navigation and shared state.
+        </p>
+
+        <h4>Key Topics</h4>
+        <ul>
+            <li>
+                <strong>React Router:</strong> Client-side routing and navigation.
+            </li>
+            <li>
+                <strong>Lifting State Up:</strong> Managing shared data.
+            </li>
+            <li>
+                <strong>Context API:</strong> Avoiding prop drilling.
+            </li>
+            <li>
+                <strong>External State Libraries:</strong> Redux, Zustand, Recoil.
+            </li>
+        </ul>
+
+        <div class="tip-box">
+            <h5>Best Practice</h5>
+            <p>
+                Start with Context. Introduce Redux only when necessary.
+            </p>
+        </div>
+    </div>
+
+    <!-- Phase 4 -->
+    <div class="roadmap-section" data-step="Phase 4">
+        <h3>Data Fetching & Performance</h3>
+        <p>
+            Efficient data handling and performance optimization are critical for production apps.
+        </p>
+
+        <ul>
+            <li>
+                <strong>API Integration:</strong> Fetch, Axios, handling async data.
+            </li>
+            <li>
+                <strong>Error Handling:</strong> Loading states and error boundaries.
+            </li>
+            <li>
+                <strong>Performance Optimization:</strong> memo, useMemo, useCallback.
+            </li>
+            <li>
+                <strong>Code Splitting:</strong> Lazy loading and Suspense.
+            </li>
+        </ul>
+    </div>
+
+    <!-- Phase 5 -->
+    <div class="roadmap-section" data-step="Phase 5">
+        <h3>Production, Testing & Ecosystem</h3>
+        <p>
+            Professional React development goes beyond components.
+        </p>
+
+        <ul>
+            <li>
+                <strong>Testing:</strong> Jest, React Testing Library.
+            </li>
+            <li>
+                <strong>Styling:</strong> CSS Modules, Styled Components, Tailwind CSS.
+            </li>
+            <li>
+                <strong>Build Tools:</strong> Vite, Create React App, Next.js.
+            </li>
+            <li>
+                <strong>Best Practices:</strong> Folder structure, clean architecture.
+            </li>
+        </ul>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <span>Week 1–2</span>
+                <h5>React Basics</h5>
+                <p>JSX, components, props, state</p>
+            </div>
+            <div class="timeline-item">
+                <span>Week 3–4</span>
+                <h5>Hooks & Routing</h5>
+                <p>useEffect, Router, Context</p>
+            </div>
+            <div class="timeline-item">
+                <span>Month 2</span>
+                <h5>State & Data</h5>
+                <p>APIs, global state, optimization</p>
+            </div>
+            <div class="timeline-item">
+                <span>Month 3+</span>
+                <h5>Production Readiness</h5>
+                <p>Testing, performance, ecosystem</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+        <!-- ============================================
+     ANGULAR ROADMAP
+     ============================================ -->
+<div class="roadmap-container" id="angular-roadmap">
+    <div class="roadmap-header">
+        <h2 style="color: #dd0031;">Angular Frontend Development Roadmap</h2>
+        <p class="tagline">"One framework. Mobile & desktop."</p>
+
+        <div class="language-meta">
+            <div class="meta-item">
+                <div class="meta-label">Developed By</div>
+                <div class="meta-value">Google</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">First Released</div>
+                <div class="meta-value">2016</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">Type</div>
+                <div class="meta-value">Frontend Framework</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">Language</div>
+                <div class="meta-value">TypeScript</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">Primary Role</div>
+                <div class="meta-value">Enterprise Web Apps</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Phase 1 -->
+    <div class="roadmap-section" data-step="Phase 1">
+        <h3>Angular Fundamentals</h3>
+        <p>
+            Angular is a full-featured framework for building scalable and maintainable
+            single-page applications using TypeScript.
+        </p>
+
+        <h4>Core Concepts</h4>
+        <ul>
+            <li>
+                <strong>Angular CLI:</strong> Project setup, file structure, development workflow.
+            </li>
+            <li>
+                <strong>Modules:</strong> NgModule, root module, feature modules.
+            </li>
+            <li>
+                <strong>Components:</strong> Templates, styles, metadata, lifecycle hooks.
+            </li>
+            <li>
+                <strong>Templates:</strong> Interpolation, property binding, event binding.
+            </li>
+        </ul>
+
+        <div class="highlight-box">
+            <h5>Pro Tip</h5>
+            <p>
+                Understand Angular’s folder structure early. It prevents confusion later.
+            </p>
+        </div>
+    </div>
+
+    <!-- Phase 2 -->
+    <div class="roadmap-section" data-step="Phase 2">
+        <h3>Data Binding & Directives</h3>
+        <p>
+            Angular provides powerful binding and directive systems to control the DOM.
+        </p>
+
+        <h4>Essential Topics</h4>
+        <ul>
+            <li>
+                <strong>Data Binding:</strong> One-way and two-way binding.
+            </li>
+            <li>
+                <strong>Built-in Directives:</strong> *ngIf, *ngFor, *ngSwitch.
+            </li>
+            <li>
+                <strong>Custom Directives:</strong> Creating reusable DOM behavior.
+            </li>
+            <li>
+                <strong>Pipes:</strong> Transforming data for display.
+            </li>
+        </ul>
+    </div>
+
+    <!-- Phase 3 -->
+    <div class="roadmap-section" data-step="Phase 3">
+        <h3>Services, Dependency Injection & Routing</h3>
+        <p>
+            Angular applications rely heavily on services and dependency injection.
+        </p>
+
+        <h4>Key Topics</h4>
+        <ul>
+            <li>
+                <strong>Services:</strong> Business logic and shared data.
+            </li>
+            <li>
+                <strong>Dependency Injection:</strong> Providers, injectors, scopes.
+            </li>
+            <li>
+                <strong>Angular Router:</strong> Routes, lazy loading, guards.
+            </li>
+            <li>
+                <strong>Navigation:</strong> Route parameters and resolvers.
+            </li>
+        </ul>
+
+        <div class="tip-box">
+            <h5>Best Practice</h5>
+            <p>
+                Keep components thin and move logic into services.
+            </p>
+        </div>
+    </div>
+
+    <!-- Phase 4 -->
+    <div class="roadmap-section" data-step="Phase 4">
+        <h3>Forms, HTTP & State Management</h3>
+        <p>
+            Handling user input and data communication is essential for real applications.
+        </p>
+
+        <ul>
+            <li>
+                <strong>Template-driven Forms:</strong> Simple form handling.
+            </li>
+            <li>
+                <strong>Reactive Forms:</strong> FormControl, FormGroup, validation.
+            </li>
+            <li>
+                <strong>HttpClient:</strong> REST API communication.
+            </li>
+            <li>
+                <strong>State Management:</strong> NgRx basics and patterns.
+            </li>
+        </ul>
+    </div>
+
+    <!-- Phase 5 -->
+    <div class="roadmap-section" data-step="Phase 5">
+        <h3>Testing, Performance & Production</h3>
+        <p>
+            Enterprise Angular applications require strong testing and optimization.
+        </p>
+
+        <ul>
+            <li>
+                <strong>Testing:</strong> Unit tests with Jasmine and Karma.
+            </li>
+            <li>
+                <strong>Performance:</strong> Change detection, OnPush strategy.
+            </li>
+            <li>
+                <strong>Optimization:</strong> Lazy loading and AOT compilation.
+            </li>
+            <li>
+                <strong>Deployment:</strong> Production builds and hosting.
+            </li>
+        </ul>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <span>Week 1–2</span>
+                <h5>Angular Basics</h5>
+                <p>CLI, components, templates</p>
+            </div>
+            <div class="timeline-item">
+                <span>Week 3–4</span>
+                <h5>Directives & Routing</h5>
+                <p>Bindings, services, router</p>
+            </div>
+            <div class="timeline-item">
+                <span>Month 2</span>
+                <h5>Forms & HTTP</h5>
+                <p>Reactive forms, API integration</p>
+            </div>
+            <div class="timeline-item">
+                <span>Month 3+</span>
+                <h5>Enterprise Readiness</h5>
+                <p>Testing, performance, NgRx</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+       <!-- ============================================
+     VUE.JS ROADMAP
+     ============================================ -->
+<div class="roadmap-container" id="vue-roadmap">
+    <div class="roadmap-header">
+        <h2 style="color: #42b883;">Vue.js Frontend Development Roadmap</h2>
+        <p class="tagline">"The Progressive JavaScript Framework."</p>
+
+        <div class="language-meta">
+            <div class="meta-item">
+                <div class="meta-label">Created By</div>
+                <div class="meta-value">Evan You</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">First Released</div>
+                <div class="meta-value">2014</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">Type</div>
+                <div class="meta-value">JavaScript Framework</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">Language</div>
+                <div class="meta-value">JavaScript / TypeScript</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">Primary Role</div>
+                <div class="meta-value">Frontend UI Development</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Phase 1 -->
+    <div class="roadmap-section" data-step="Phase 1">
+        <h3>Vue Fundamentals</h3>
+        <p>
+            Vue.js is a progressive framework for building user interfaces.
+            It is designed to be incrementally adoptable and easy to learn.
+        </p>
+
+        <h4>Core Concepts</h4>
+        <ul>
+            <li>
+                <strong>Vue Instance:</strong> Application setup and lifecycle.
+            </li>
+            <li>
+                <strong>Template Syntax:</strong> Interpolation, directives, expressions.
+            </li>
+            <li>
+                <strong>Reactivity System:</strong> Data binding and reactive state.
+            </li>
+            <li>
+                <strong>Computed Properties:</strong> Derived reactive values.
+            </li>
+        </ul>
+
+        <div class="highlight-box">
+            <h5>Pro Tip</h5>
+            <p>
+                Always prefer computed properties over methods for derived state.
+            </p>
+        </div>
+    </div>
+
+    <!-- Phase 2 -->
+    <div class="roadmap-section" data-step="Phase 2">
+        <h3>Components & Composition</h3>
+        <p>
+            Vue applications are built using reusable and self-contained components.
+        </p>
+
+        <h4>Essential Topics</h4>
+        <ul>
+            <li>
+                <strong>Single File Components:</strong> Template, script, style separation.
+            </li>
+            <li>
+                <strong>Props & Events:</strong> Parent-child communication.
+            </li>
+            <li>
+                <strong>Slots:</strong> Content distribution and layout composition.
+            </li>
+            <li>
+                <strong>Composition API:</strong> setup(), reactive(), ref().
+            </li>
+        </ul>
+    </div>
+
+    <!-- Phase 3 -->
+    <div class="roadmap-section" data-step="Phase 3">
+        <h3>Routing & State Management</h3>
+        <p>
+            Real-world Vue applications require navigation and shared state.
+        </p>
+
+        <h4>Key Topics</h4>
+        <ul>
+            <li>
+                <strong>Vue Router:</strong> Routes, nested routes, navigation guards.
+            </li>
+            <li>
+                <strong>Pinia:</strong> Official state management library.
+            </li>
+            <li>
+                <strong>Global State:</strong> Managing shared application data.
+            </li>
+            <li>
+                <strong>Async State:</strong> API-driven data flows.
+            </li>
+        </ul>
+
+        <div class="tip-box">
+            <h5>Best Practice</h5>
+            <p>
+                Use Pinia for predictable and scalable state management.
+            </p>
+        </div>
+    </div>
+
+    <!-- Phase 4 -->
+    <div class="roadmap-section" data-step="Phase 4">
+        <h3>Data Fetching & Performance</h3>
+        <p>
+            Vue applications must efficiently handle data and rendering.
+        </p>
+
+        <ul>
+            <li>
+                <strong>API Integration:</strong> Fetch, Axios, composables.
+            </li>
+            <li>
+                <strong>Error Handling:</strong> Loading and error states.
+            </li>
+            <li>
+                <strong>Performance Optimization:</strong> v-memo, computed caching.
+            </li>
+            <li>
+                <strong>Code Splitting:</strong> Async components and lazy loading.
+            </li>
+        </ul>
+    </div>
+
+    <!-- Phase 5 -->
+    <div class="roadmap-section" data-step="Phase 5">
+        <h3>Tooling, Testing & Production</h3>
+        <p>
+            Production Vue development requires proper tooling and testing.
+        </p>
+
+        <ul>
+            <li>
+                <strong>Build Tools:</strong> Vite, Vue CLI.
+            </li>
+            <li>
+                <strong>Testing:</strong> Vitest, Vue Test Utils.
+            </li>
+            <li>
+                <strong>Styling:</strong> Scoped CSS, CSS Modules, Tailwind CSS.
+            </li>
+            <li>
+                <strong>Deployment:</strong> Production builds and hosting.
+            </li>
+        </ul>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <span>Week 1–2</span>
+                <h5>Vue Basics</h5>
+                <p>Templates, reactivity, directives</p>
+            </div>
+            <div class="timeline-item">
+                <span>Week 3–4</span>
+                <h5>Components & Routing</h5>
+                <p>Props, slots, Vue Router</p>
+            </div>
+            <div class="timeline-item">
+                <span>Month 2</span>
+                <h5>State & APIs</h5>
+                <p>Pinia, async data, performance</p>
+            </div>
+            <div class="timeline-item">
+                <span>Month 3+</span>
+                <h5>Production Readiness</h5>
+                <p>Testing, tooling, deployment</p>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ============================================
+     SVELTE ROADMAP
+     ============================================ -->
+<div class="roadmap-container" id="svelte-roadmap">
+    <div class="roadmap-header">
+        <h2 style="color: #ff3e00;">Svelte Frontend Development Roadmap</h2>
+        <p class="tagline">"Write less code. Build faster apps."</p>
+
+        <div class="language-meta">
+            <div class="meta-item">
+                <div class="meta-label">Created By</div>
+                <div class="meta-value">Rich Harris</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">First Released</div>
+                <div class="meta-value">2016</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">Type</div>
+                <div class="meta-value">Compiler-Based Framework</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">Language</div>
+                <div class="meta-value">JavaScript / TypeScript</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">Primary Role</div>
+                <div class="meta-value">High-Performance UI</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Phase 1 -->
+    <div class="roadmap-section" data-step="Phase 1">
+        <h3>Svelte Fundamentals</h3>
+        <p>
+            Svelte shifts work from the browser to a compile step, producing highly optimized
+            JavaScript with minimal runtime overhead.
+        </p>
+
+        <h4>Core Concepts</h4>
+        <ul>
+            <li>
+                <strong>Svelte Components:</strong> Single-file components with HTML, CSS, and JS.
+            </li>
+            <li>
+                <strong>Reactivity:</strong> Reactive assignments using <code>$:</code>.
+            </li>
+            <li>
+                <strong>Props:</strong> Passing data into components.
+            </li>
+            <li>
+                <strong>Events:</strong> DOM and component events.
+            </li>
+        </ul>
+
+        <div class="highlight-box">
+            <h5>Pro Tip</h5>
+            <p>
+                Embrace Svelte’s reactivity model—no virtual DOM, no hooks.
+            </p>
+        </div>
+    </div>
+
+    <!-- Phase 2 -->
+    <div class="roadmap-section" data-step="Phase 2">
+        <h3>Component Composition & Styling</h3>
+        <p>
+            Svelte makes component composition and styling simple and intuitive.
+        </p>
+
+        <h4>Essential Topics</h4>
+        <ul>
+            <li>
+                <strong>Component Composition:</strong> Slots and nested components.
+            </li>
+            <li>
+                <strong>Scoped Styles:</strong> CSS scoped automatically to components.
+            </li>
+            <li>
+                <strong>Class & Style Bindings:</strong> Dynamic styling.
+            </li>
+            <li>
+                <strong>Animations:</strong> Built-in transitions and animations.
+            </li>
+        </ul>
+    </div>
+
+    <!-- Phase 3 -->
+    <div class="roadmap-section" data-step="Phase 3">
+        <h3>State Management & Stores</h3>
+        <p>
+            Svelte provides simple, built-in state management using stores.
+        </p>
+
+        <h4>Key Topics</h4>
+        <ul>
+            <li>
+                <strong>Writable Stores:</strong> Shared reactive state.
+            </li>
+            <li>
+                <strong>Readable & Derived Stores:</strong> Controlled and computed state.
+            </li>
+            <li>
+                <strong>Auto-Subscriptions:</strong> Using <code>$store</code> syntax.
+            </li>
+            <li>
+                <strong>Async State:</strong> Handling API-driven data.
+            </li>
+        </ul>
+
+        <div class="tip-box">
+            <h5>Best Practice</h5>
+            <p>
+                Prefer stores over prop drilling for shared state.
+            </p>
+        </div>
+    </div>
+
+    <!-- Phase 4 -->
+    <div class="roadmap-section" data-step="Phase 4">
+        <h3>Routing, Data & Performance</h3>
+        <p>
+            Production Svelte apps require routing, data fetching, and optimization.
+        </p>
+
+        <ul>
+            <li>
+                <strong>Routing:</strong> Client-side routing patterns.
+            </li>
+            <li>
+                <strong>Data Fetching:</strong> Fetch API and async workflows.
+            </li>
+            <li>
+                <strong>Performance:</strong> Minimal runtime, efficient updates.
+            </li>
+            <li>
+                <strong>Code Splitting:</strong> Dynamic imports.
+            </li>
+        </ul>
+    </div>
+
+    <!-- Phase 5 -->
+    <div class="roadmap-section" data-step="Phase 5">
+        <h3>Tooling, SvelteKit & Production</h3>
+        <p>
+            SvelteKit extends Svelte for full-featured applications.
+        </p>
+
+        <ul>
+            <li>
+                <strong>SvelteKit:</strong> File-based routing, SSR, adapters.
+            </li>
+            <li>
+                <strong>Build Tools:</strong> Vite integration.
+            </li>
+            <li>
+                <strong>Testing:</strong> Playwright, Vitest basics.
+            </li>
+            <li>
+                <strong>Deployment:</strong> Static, server, and edge deployments.
+            </li>
+        </ul>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <span>Week 1–2</span>
+                <h5>Svelte Basics</h5>
+                <p>Components, reactivity, events</p>
+            </div>
+            <div class="timeline-item">
+                <span>Week 3–4</span>
+                <h5>Stores & Styling</h5>
+                <p>State management, animations</p>
+            </div>
+            <div class="timeline-item">
+                <span>Month 2</span>
+                <h5>Routing & Data</h5>
+                <p>APIs, performance patterns</p>
+            </div>
+            <div class="timeline-item">
+                <span>Month 3+</span>
+                <h5>SvelteKit & Production</h5>
+                <p>SSR, deployment, testing</p>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ============================================
+     NEXT.JS ROADMAP
+     ============================================ -->
+<div class="roadmap-container" id="nextjs-roadmap">
+    <div class="roadmap-header">
+        <h2 style="color: #000000;">Next.js Frontend Development Roadmap</h2>
+        <p class="tagline">"The React Framework for Production."</p>
+
+        <div class="language-meta">
+            <div class="meta-item">
+                <div class="meta-label">Created By</div>
+                <div class="meta-value">Vercel</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">First Released</div>
+                <div class="meta-value">2016</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">Based On</div>
+                <div class="meta-value">React</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">Rendering</div>
+                <div class="meta-value">SSR / SSG / ISR</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">Primary Role</div>
+                <div class="meta-value">Fullstack React Apps</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Phase 1 -->
+    <div class="roadmap-section" data-step="Phase 1">
+        <h3>Next.js Fundamentals</h3>
+        <p>
+            Next.js extends React with powerful production features such as routing,
+            server-side rendering, and static site generation.
+        </p>
+
+        <h4>Core Concepts</h4>
+        <ul>
+            <li><strong>Project Setup:</strong> create-next-app, folder structure</li>
+            <li><strong>Pages & Routing:</strong> File-based routing system</li>
+            <li><strong>Layouts:</strong> Shared UI and nested layouts</li>
+            <li><strong>Metadata:</strong> SEO, head management</li>
+        </ul>
+    </div>
+
+    <!-- Phase 2 -->
+    <div class="roadmap-section" data-step="Phase 2">
+        <h3>Rendering & Data Fetching</h3>
+        <p>
+            Next.js provides multiple rendering strategies to optimize performance.
+        </p>
+
+        <ul>
+            <li><strong>SSR:</strong> Server-side rendering</li>
+            <li><strong>SSG:</strong> Static site generation</li>
+            <li><strong>ISR:</strong> Incremental static regeneration</li>
+            <li><strong>Data Fetching:</strong> fetch(), caching, revalidation</li>
+        </ul>
+
+        <div class="tip-box">
+            <h5>Best Practice</h5>
+            <p>
+                Use static rendering by default. Opt into SSR only when required.
+            </p>
+        </div>
+    </div>
+
+    <!-- Phase 3 -->
+    <div class="roadmap-section" data-step="Phase 3">
+        <h3>App Router & Server Components</h3>
+        <p>
+            Modern Next.js introduces server components and enhanced routing.
+        </p>
+
+        <ul>
+            <li><strong>App Router:</strong> app/ directory structure</li>
+            <li><strong>Server Components:</strong> Rendering on the server</li>
+            <li><strong>Client Components:</strong> Interactive UI</li>
+            <li><strong>Middleware:</strong> Authentication and redirects</li>
+        </ul>
+    </div>
+
+    <!-- Phase 4 -->
+    <div class="roadmap-section" data-step="Phase 4">
+        <h3>API Routes & Authentication</h3>
+        <p>
+            Next.js enables backend functionality within the same project.
+        </p>
+
+        <ul>
+            <li><strong>API Routes:</strong> REST and server actions</li>
+            <li><strong>Authentication:</strong> NextAuth, JWT, sessions</li>
+            <li><strong>Environment Variables:</strong> Secure configs</li>
+            <li><strong>Security:</strong> Middleware and headers</li>
+        </ul>
+    </div>
+
+    <!-- Phase 5 -->
+    <div class="roadmap-section" data-step="Phase 5">
+        <h3>Performance, Deployment & Production</h3>
+        <p>
+            Production Next.js apps require optimization and proper deployment.
+        </p>
+
+        <ul>
+            <li><strong>Performance:</strong> Image optimization, caching</li>
+            <li><strong>Deployment:</strong> Vercel, edge functions</li>
+            <li><strong>Monitoring:</strong> Logs, analytics</li>
+            <li><strong>Scaling:</strong> ISR, edge rendering</li>
+        </ul>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <span>Week 1–2</span>
+                <h5>Next.js Basics</h5>
+                <p>Routing, layouts, SEO</p>
+            </div>
+            <div class="timeline-item">
+                <span>Week 3–4</span>
+                <h5>Rendering</h5>
+                <p>SSR, SSG, data fetching</p>
+            </div>
+            <div class="timeline-item">
+                <span>Month 2</span>
+                <h5>Server Features</h5>
+                <p>App Router, APIs, auth</p>
+            </div>
+            <div class="timeline-item">
+                <span>Month 3+</span>
+                <h5>Production</h5>
+                <p>Performance, deployment</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================
+     TAILWIND CSS ROADMAP
+     ============================================ -->
+<div class="roadmap-container" id="tailwind-roadmap">
+    <div class="roadmap-header">
+        <h2 style="color: #38bdf8;">Tailwind CSS Development Roadmap</h2>
+        <p class="tagline">"Utility-first CSS framework."</p>
+
+        <div class="language-meta">
+            <div class="meta-item">
+                <div class="meta-label">Created By</div>
+                <div class="meta-value">Adam Wathan</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">First Released</div>
+                <div class="meta-value">2017</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">Type</div>
+                <div class="meta-value">CSS Framework</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">Philosophy</div>
+                <div class="meta-value">Utility-First</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">Primary Role</div>
+                <div class="meta-value">Rapid UI Development</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Phase 1 -->
+    <div class="roadmap-section" data-step="Phase 1">
+        <h3>Tailwind Fundamentals</h3>
+        <p>
+            Tailwind CSS provides low-level utility classes to build custom designs quickly.
+        </p>
+
+        <ul>
+            <li><strong>Utility Classes:</strong> spacing, colors, typography</li>
+            <li><strong>Layout:</strong> flex, grid, positioning</li>
+            <li><strong>Responsive Design:</strong> breakpoints</li>
+            <li><strong>States:</strong> hover, focus, active</li>
+        </ul>
+    </div>
+
+    <!-- Phase 2 -->
+    <div class="roadmap-section" data-step="Phase 2">
+        <h3>Customization & Configuration</h3>
+        <p>
+            Tailwind is highly customizable through configuration.
+        </p>
+
+        <ul>
+            <li><strong>tailwind.config.js:</strong> themes and colors</li>
+            <li><strong>Custom Utilities:</strong> extending Tailwind</li>
+            <li><strong>Plugins:</strong> forms, typography</li>
+            <li><strong>Dark Mode:</strong> class-based theming</li>
+        </ul>
+    </div>
+
+    <!-- Phase 3 -->
+    <div class="roadmap-section" data-step="Phase 3">
+        <h3>Component Patterns</h3>
+        <p>
+            Tailwind encourages composition instead of abstraction.
+        </p>
+
+        <ul>
+            <li><strong>Reusable UI:</strong> cards, buttons, modals</li>
+            <li><strong>Extracting Components:</strong> @apply</li>
+            <li><strong>Design Systems:</strong> consistent UI patterns</li>
+            <li><strong>Accessibility:</strong> focus states, ARIA</li>
+        </ul>
+
+        <div class="tip-box">
+            <h5>Best Practice</h5>
+            <p>
+                Avoid overusing @apply. Prefer utilities for flexibility.
+            </p>
+        </div>
+    </div>
+
+    <!-- Phase 4 -->
+    <div class="roadmap-section" data-step="Phase 4">
+        <h3>Performance & Optimization</h3>
+        <p>
+            Tailwind is optimized for production builds.
+        </p>
+
+        <ul>
+            <li><strong>Purge:</strong> removing unused CSS</li>
+            <li><strong>JIT Mode:</strong> fast builds</li>
+            <li><strong>Responsive Variants:</strong> performance tuning</li>
+            <li><strong>Bundle Size:</strong> minimal CSS output</li>
+        </ul>
+    </div>
+
+    <!-- Phase 5 -->
+    <div class="roadmap-section" data-step="Phase 5">
+        <h3>Framework Integration & Production</h3>
+        <p>
+            Tailwind integrates seamlessly with modern frameworks.
+        </p>
+
+        <ul>
+            <li><strong>React & Next.js:</strong> component styling</li>
+            <li><strong>Vue & Nuxt:</strong> utility-driven UI</li>
+            <li><strong>Build Tools:</strong> Vite, PostCSS</li>
+            <li><strong>Production:</strong> scalable UI systems</li>
+        </ul>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <span>Week 1</span>
+                <h5>Tailwind Basics</h5>
+                <p>Utilities, layout, responsiveness</p>
+            </div>
+            <div class="timeline-item">
+                <span>Week 2</span>
+                <h5>Customization</h5>
+                <p>Themes, plugins</p>
+            </div>
+            <div class="timeline-item">
+                <span>Month 1</span>
+                <h5>Component Patterns</h5>
+                <p>Reusable UI, accessibility</p>
+            </div>
+            <div class="timeline-item">
+                <span>Month 2+</span>
+                <h5>Production</h5>
+                <p>Optimization, framework integration</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+      
+    </main>
+
+    <!-- ============================================
+         SCROLL TO TOP BUTTON
+         ============================================ -->
+    <button class="scroll-top" id="scrollTopBtn" aria-label="Scroll to top">↑</button>
+
+    <!-- ============================================
+         FOOTER
+         ============================================ -->
+   <footer class="site-footer">
+    <div class="footer-container">
+
+        <div class="footer-brand">
+            <h3>Frontend Roadmaps</h3>
+            <p>
+                A thoughtfully crafted learning space for developers who want to build
+                elegant, scalable, and user-focused web experiences.
+            </p>
+        </div>
+
+       <div class="footer-links">
+    <h4>Famous Website For Coding knowledge</h4> <ul>
+        <!-- Practice & Learning Platforms -->
+        <li><a href="https://www.geeksforgeeks.org/" target="_blank" rel="noopener noreferrer">GeeksforGeeks</a></li>
+        <li><a href="https://leetcode.com/" target="_blank" rel="noopener noreferrer">LeetCode</a></li>
+        <li><a href="https://www.hackerrank.com/" target="_blank" rel="noopener noreferrer">HackerRank</a></li>
+        <li><a href="https://www.codechef.com/" target="_blank" rel="noopener noreferrer">CodeChef</a></li>
+        <li><a href="https://www.codingninjas.com/" target="_blank" rel="noopener noreferrer">Coding Ninjas</a></li>
+    </ul>
+</div>
+<div class="footer-links">
+    <h4>Best Practices</h4>
+    <ul>
+        <li>
+            <a href="https://www.geeksforgeeks.org/coding-best-practices/"
+               target="_blank" rel="noopener noreferrer">
+                Write clean & readable code
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.geeksforgeeks.org/top-frontend-projects/"
+               target="_blank" rel="noopener noreferrer">
+                Build real-world projects
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.geeksforgeeks.org/web-performance-optimization/"
+               target="_blank" rel="noopener noreferrer">
+                Focus on performance
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.geeksforgeeks.org/web-accessibility/"
+               target="_blank" rel="noopener noreferrer">
+                Think accessibility first
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.geeksforgeeks.org/how-to-learn-programming-effectively/"
+               target="_blank" rel="noopener noreferrer">
+                Learn continuously
+            </a>
+        </li>
+
+
+    </ul>
+</div>
+
+
+
+        <div class="footer-links">
+            <h4>Quick Tips</h4>
+            <ul>
+                <li>Master fundamentals deeply</li>
+                <li>Ship projects early</li>
+                <li>Read great code</li>
+                <li>Join dev communities</li>
+                <li>Stay curious</li>
+            </ul>
+        </div>
+
+    </div>
+        <div class="footer-section ai-tools">
+    <h4>AI Tools</h4>
+
+    <div class="ai-tool-cards">
+        <a href="https://chat.openai.com" target="_blank" class="ai-card">
+            <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/openai.svg" alt="ChatGPT">
+            <span>ChatGPT</span>
+        </a>
+
+        <a href="https://www.perplexity.ai" target="_blank" class="ai-card">
+            <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/perplexity.svg" alt="Perplexity">
+            <span>Perplexity</span>
+        </a>
+
+        <a href="https://gemini.google.com" target="_blank" class="ai-card">
+            <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/google.svg" alt="Gemini">
+            <span>Gemini</span>
+        </a>
+
+        <a href="https://www.meta.ai" target="_blank" class="ai-card">
+            <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/meta.svg" alt="Meta AI">
+            <span>Meta AI</span>
+        </a>
+
+        <a href="https://claude.ai" target="_blank" class="ai-card">
+            <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/anthropic.svg" alt="Claude">
+            <span>Claude</span>
+        </a>
+    </div>
+</div>
+
+<div class="footer-section star-projects">
+    <h4>Star Projects</h4>
+    <a href="https://starklm.netlify.app"
+   target="_blank"
+   class="star-like-btn"
+   aria-label="Star this project">
+    <span class="star-icon">★</span>
+    <span class="star-text">StarkLM </span>
+</a>
+
+        <a href="https://staropenlm.netlify.app"
+   target="_blank"
+   class="star-like-btn"
+   aria-label="Star this project">
+    <span class="star-icon">★</span>
+    <span class="star-text">Staropenlm</span>
+</a>
+<a href="https://staradmire.netlify.app"
+   target="_blank"
+   class="star-like-btn"
+   aria-label="Star this project">
+    <span class="star-icon">★</span>
+    <span class="star-text">Star Admire </span>
+</a>
+        
+    <a href="https://starbackend.netlify.app"
+   target="_blank"
+   class="star-like-btn"
+   aria-label="Star this project">
+    <span class="star-icon">★</span>
+    <span class="star-text">Star Project</span>
+</a>
+
+<div class="contact-wrapper">
+    <button class="contact-btn" aria-label="Contact Us">
+        <span class="contact-icon">✉</span>
+        <span class="contact-text">Contact Us</span>
+    </button>
+
+    <!-- Hidden email (revealed on interaction) -->
+    <a href="mailto:inferno752@gmail.com"
+       class="contact-email"
+       aria-hidden="true">
+        infernoyt752@gmail.com
+    </a>
+</div>
+
+
+</div>
+
+        <div class="footer-bottom">
+            <p> &copySTAR PROJECTS SAYS HAPPY CODING ! ❣️</p>
+        </div>
+    </footer>
+
+    <!-- ============================================
+         JAVASCRIPT FOR INTERACTIVITY
+         ============================================ -->
+    <script>
+        // Language button click handlers
+        const langButtons = document.querySelectorAll('.lang-btn');
+        const roadmapContainers = document.querySelectorAll('.roadmap-container');
+        const introSection = document.getElementById('intro');
+
+        langButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const selectedLang = button.getAttribute('data-lang');
+                
+                // Remove active class from all buttons
+                langButtons.forEach(btn => btn.classList.remove('active'));
+                
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                // Hide intro section
+                if (introSection) {
+                    introSection.style.display = 'none';
+                }
+                
+                // Hide all roadmap containers
+                roadmapContainers.forEach(container => {
+                    container.classList.remove('active');
+                });
+                
+                // Show selected roadmap
+                const selectedRoadmap = document.getElementById(`${selectedLang}-roadmap`);
+                if (selectedRoadmap) {
+                    selectedRoadmap.classList.add('active');
+                    
+                    // Smooth scroll to content
+                    setTimeout(() => {
+                        selectedRoadmap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }, 100);
+                }
+            });
+        });
+
+        // Scroll to top button functionality
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+        });
+
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Highlight current section while scrolling (optional enhancement)
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('.roadmap-section');
+            sections.forEach(section => {
+                const rect = section.getBoundingClientRect();
+                if (rect.top >= 0 && rect.top <= window.innerHeight / 2) {
+                    section.style.transform = 'scale(1.01)';
+                    section.style.transition = 'transform 0.3s ease';
+                } else {
+                    section.style.transform = 'scale(1)';
+                }
+            });
+        });
+
+        // Add smooth reveal animation for roadmap sections
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all roadmap sections
+        document.querySelectorAll('.roadmap-section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(section);
+        });
+
+        // Keyboard navigation (optional accessibility enhancement)
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                // Return to intro when ESC is pressed
+                langButtons.forEach(btn => btn.classList.remove('active'));
+                roadmapContainers.forEach(container => container.classList.remove('active'));
+                if (introSection) {
+                    introSection.style.display = 'block';
+                    introSection.scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+        });
+
+        // Print current roadmap functionality (bonus feature)
+        function printRoadmap() {
+            window.print();
+        }
+
+        // Add print button to active roadmaps dynamically (optional)
+        roadmapContainers.forEach(container => {
+            const printBtn = document.createElement('button');
+            printBtn.textContent = '🖨️ Print Roadmap';
+            printBtn.style.cssText = `
+                position: fixed;
+                bottom: 90px;
+                right: 30px;
+                background: var(--accent-color);
+                color: white;
+                border: none;
+                padding: 12px 20px;
+                border-radius: 25px;
+                cursor: pointer;
+                font-weight: 600;
+                box-shadow: var(--shadow-medium);
+                display: none;
+                z-index: 999;
+            `;
+            printBtn.addEventListener('click', printRoadmap);
+            document.body.appendChild(printBtn);
+            
+            // Show print button when roadmap is active
+            const showPrintBtn = () => {
+                if (container.classList.contains('active')) {
+                    printBtn.style.display = 'block';
+                } else {
+                    printBtn.style.display = 'none';
+                }
+            };
+            
+            const observer = new MutationObserver(showPrintBtn);
+            observer.observe(container, { attributes: true, attributeFilter: ['class'] });
+        });
+
+        // Console welcome message
+        console.log('%c🚀 Welcome to Backend Languages Roadmap!', 'color: #e94560; font-size: 20px; font-weight: bold;');
+        console.log('%cHappy learning and coding!', 'color: #0f3460; font-size: 14px;');
+    </script>
+</body>
+</html>
